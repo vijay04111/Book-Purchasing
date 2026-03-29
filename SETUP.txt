@@ -1,0 +1,292 @@
+================================================================================
+LIBRARY MANAGEMENT SYSTEM - QUICK START GUIDE
+================================================================================
+
+INSTALLATION STEPS:
+================================================================================
+
+1. EXTRACT FILES
+   - Extract all files to: C:\xampp\htdocs\library\
+
+2. START XAMPP
+   - Open XAMPP Control Panel
+   - Start Apache and MySQL services
+
+3. CREATE DATABASE
+   - Open: http://localhost/phpmyadmin
+   - Create new database: "library_management"
+   - Select the database
+   - Go to "Import" tab
+   - Choose: database.sql (from project folder)
+   - Click "Go"
+
+4. ACCESS APPLICATION
+   - Open: http://localhost/library/
+   - You should see the Login page
+
+5. LOGIN
+   - Email: admin@library.com
+   - Password: admin123
+
+================================================================================
+FEATURES OVERVIEW
+================================================================================
+
+Dashboard
+  ✓ View statistics (total books, users, issued books)
+  ✓ See recently issued books
+
+Book Management
+  ✓ Add/Edit/Delete books
+  ✓ Search books
+  ✓ View all books with pagination
+  ✓ Book images from online sources
+
+User Management
+  ✓ Add/Edit/Delete users
+  ✓ Search users
+  ✓ View all users with pagination
+
+Issue Book
+  ✓ Issue book to user
+  ✓ Select from available books
+  ✓ Automatic quantity decrease
+  ✓ Track issue dates
+
+Return Book
+  ✓ Return issued books
+  ✓ View return history
+  ✓ See overdue books
+  ✓ Automatic quantity increase
+
+================================================================================
+PROJECT FILES
+================================================================================
+
+Core Pages:
+  • index.php          - Login page
+  • dashboard.php      - Main dashboard
+  • books.php          - Book management
+  • users.php          - User management
+  • issue.php          - Issue book to user
+  • return.php         - Return book from user
+  • logout.php         - Logout user
+
+Configuration:
+  • config.php         - Database connection
+  • database.sql       - Database schema and sample data
+
+Include Files:
+  • includes/header.php    - Navigation and header
+  • includes/footer.php    - Footer
+
+Static Files:
+  • css/style.css      - Main stylesheet
+  • js/script.js       - JavaScript functions
+  • README.md          - Full documentation
+
+Directories:
+  • includes/          - PHP include files
+  • css/               - Stylesheets
+  • js/                - JavaScript files
+  • images/            - Image storage
+
+================================================================================
+DATABASE CREDENTIALS
+================================================================================
+
+Default Configuration (in config.php):
+
+Host:     localhost
+User:     root
+Password: (empty)
+Database: library_management
+
+Admin Login:
+Email:    admin@library.com
+Password: admin123
+
+Sample Data Included:
+✓ 10 sample books (different categories)
+✓ 5 sample users
+✓ 6 sample book issues
+
+================================================================================
+TECHNOLOGY STACK
+================================================================================
+
+Backend:
+  • PHP 7.4+
+  • MySQLi (Object-Oriented)
+  • Prepared Statements (Security)
+  • Bcrypt Password Hashing
+
+Frontend:
+  • HTML5
+  • CSS3
+  • Bootstrap 5
+  • JavaScript ES6
+  • Font Awesome Icons
+
+================================================================================
+KEY FEATURES
+================================================================================
+
+✓ Admin authentication
+✓ Session-based security
+✓ CRUD operations for books and users
+✓ Book inventory tracking
+✓ Issue/Return system with date tracking
+✓ Search and pagination
+✓ Responsive design
+✓ Mobile friendly
+✓ SQL injection prevention
+✓ Input validation
+✓ Error handling
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Issue: Cannot access http://localhost/library/
+Solution:
+  1. Ensure XAMPP is running (Apache and MySQL)
+  2. Check files are in C:\xampp\htdocs\library\
+  3. Clear browser cache
+
+Issue: Login page is blank
+Solution:
+  1. Check PHP is enabled in XAMPP
+  2. Check all PHP files are in the correct location
+  3. Look at browser console for errors
+
+Issue: Cannot connect to database
+Solution:
+  1. Ensure MySQL service is running
+  2. Check database name is "library_management"
+  3. Verify config.php credentials match your MySQL setup
+  4. Import database.sql file
+
+Issue: Images not showing
+Solution:
+  1. Check internet connection (images from Unsplash)
+  2. Replace image URLs with valid ones
+  3. Use direct image links
+
+Issue: Cannot import database.sql
+Solution:
+  1. Create database first
+  2. Select database in phpMyAdmin
+  3. Try importing again
+  4. Ensure file encoding is UTF-8
+
+================================================================================
+FILE STRUCTURE
+================================================================================
+
+library/
+├── index.php
+├── logout.php
+├── dashboard.php
+├── books.php
+├── users.php
+├── issue.php
+├── return.php
+├── config.php
+├── database.sql
+├── README.md
+├── SETUP.txt (this file)
+│
+├── includes/
+│   ├── header.php
+│   └── footer.php
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── script.js
+│
+└── images/
+    └── (for storing images)
+
+================================================================================
+QUICK TEST
+================================================================================
+
+After installation, test these features:
+
+1. Login
+   ✓ Email: admin@library.com
+   ✓ Password: admin123
+
+2. Dashboard
+   ✓ Should show statistics
+   ✓ Should display recent issues
+
+3. Books
+   ✓ Should display 10 sample books
+   ✓ Try adding a new book
+   ✓ Try searching for a book
+
+4. Users
+   ✓ Should display 5 sample users
+   ✓ Try adding a new user
+
+5. Issue Book
+   ✓ Issue a book to a user
+   ✓ Check dashboard - count should increase
+
+6. Return Book
+   ✓ Return an issued book
+   ✓ Check dashboard - count should decrease
+
+================================================================================
+IMPORTANT NOTES
+================================================================================
+
+⚠ Safety:
+  • Always use prepared statements for database queries
+  • Never show database errors to users
+  • Validate all user inputs
+  • Hash passwords using bcrypt
+
+📝 Maintenance:
+  • Regularly backup your database
+  • Update sample images as needed
+  • Monitor database query performance
+  • Check error logs for issues
+
+🔐 Security:
+  • Change default admin password
+  • Create new admin accounts for staff
+  • Don't share login credentials
+  • Use HTTPS in production
+
+💾 Backup:
+  1. Export database from phpMyAdmin
+  2. Keep backups in safe location
+  3. Test restore process regularly
+
+================================================================================
+ADDITIONAL RESOURCES
+================================================================================
+
+Documentation:
+  • README.md       - Full documentation
+  • config.php      - Database configuration
+  • database.sql    - Database schema
+
+Support:
+  • Check browser console for JavaScript errors
+  • Look at PHP error logs
+  • Verify XAMPP is running
+  • Ensure all files are in correct location
+
+================================================================================
+
+For more help, refer to README.md file included in the project.
+
+Happy Library Managing! 📚
+
+================================================================================
